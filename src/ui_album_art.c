@@ -1,6 +1,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include "ui_album_art.h"
+#include "profile.h"
 
 // Cache for album art background rendering
 static SDL_Surface* cached_bg_surface = NULL;
@@ -155,6 +156,10 @@ void render_album_art_background(SDL_Surface* screen, SDL_Surface* album_art) {
                 }
             }
         }
+
+        // The frame of the profile goes on the part of the art that the screen shows
+        SDL_Rect frame_area = {bg_x, bg_y, hw - bg_x, bg_height};
+        Profile_frameCoverArt(cached_bg_surface, frame_area);
 
         SDL_UnlockSurface(cached_bg_surface);
         SDL_UnlockSurface(scaled_art);
