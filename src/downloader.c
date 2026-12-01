@@ -1624,6 +1624,16 @@ const char* Downloader_getDownloadPath(void) {
     return download_dir;
 }
 
+const char* Downloader_getYtdlpPath(void) {
+    ensure_paths();
+    return ytdlp_path;
+}
+
+const char* Downloader_getFfmpegPath(void) {
+    ensure_paths();
+    return ffmpeg_command();
+}
+
 static void sanitize_filename(const char* input, char* output, size_t max_len) {
     size_t j = 0;
     for (size_t i = 0; input[i] && j < max_len - 1; i++) {

@@ -6,7 +6,7 @@
 
 #include "ui/page/ui_page.hpp"
 
-/** The Library menu: the file browser, Playlists and the Downloader. */
+/** The Library menu: the file browser, Playlists, the Downloader and SoundCloud. */
 class LibraryPage final : public UiPage {
 public:
     using Result = std::monostate;

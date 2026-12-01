@@ -195,6 +195,13 @@ void Downloader_loadQueue(void);
 // Get download directory path
 const char* Downloader_getDownloadPath(void);
 
+// The path of the yt-dlp binary, for another module that runs it. Valid whether or not the binary
+// is installed: Downloader_isAvailable() tells that.
+const char* Downloader_getYtdlpPath(void);
+
+// The ffmpeg that yt-dlp should run, or "" when there is none
+const char* Downloader_getFfmpegPath(void);
+
 #ifdef __cplusplus
 }
 #endif

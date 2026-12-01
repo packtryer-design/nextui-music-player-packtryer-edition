@@ -81,6 +81,13 @@ more lines to the log. Install it only to help find the cause of a problem.
 - Download episodes for local offline playback
 - Podcast files will be placed in `./Podcasts`
 
+### SoundCloud
+- Search SoundCloud, and with a signed-in account browse your likes and playlists
+- Play a track over Wi-Fi: it downloads to a cache and plays in the music player, and the next
+  track of the list plays after it
+- Save a track to the library (saved tracks are placed in `./Music/SoundCloud`)
+- Uses the YouTube download helpers, which the app installs on first use
+
 ## Controls
 
 ### Main Menu Navigation
@@ -140,6 +147,21 @@ more lines to the log. Install it only to help find the cause of a problem.
 - Download any episode you wish to listen.
 - Once downloaded, it will be available to play.
 - Press `Y` button to manage subscriptions.
+
+### SoundCloud
+- Open `Library` > `SoundCloud`
+- `Search` finds tracks and playlists. `A` plays a track or opens a playlist, `Y` saves a track
+  to `./Music/SoundCloud`.
+- To sign in, select `Sign in` once: it creates
+  `.userdata/shared/music-player/soundcloud.txt`. On a computer, fill in:
+  - `token=` the value of the `oauth_token` cookie of soundcloud.com, from your browser's
+    developer tools while you are logged in
+  - `user=` your profile name, as in `soundcloud.com/<name>`
+
+  Then select `Sign in` again and confirm. `My Likes` and `My Playlists` appear. The token is a
+  password to your account: keep the card private, and log out of soundcloud.com in the browser
+  to end it.
+- The last 15 played tracks stay in a cache at `.userdata/shared/music-player/soundcloud-cache`
 
 ## Building from Source
 

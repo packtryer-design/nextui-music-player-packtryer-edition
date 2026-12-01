@@ -248,6 +248,25 @@ static const ControlHelp ytdlp_controls[] = {
     {NULL, NULL}
 };
 
+// SoundCloud menu controls (A/B shown in footer)
+static const ControlHelp soundcloud_menu_controls[] = {
+    {"Up/Down", "Navigate"},
+    {"Left/Right", "Navigate"},
+    {"Start (hold)", "Exit App"},
+    {NULL, NULL}
+};
+
+// SoundCloud list controls (A/Y/B shown in footer)
+static const ControlHelp soundcloud_list_controls[] = {
+    {"Up/Down", "Navigate"},
+    {"Left/Right", "Page"},
+    {"A", "Play track / Open playlist"},
+    {"Y", "Save track to Music/SoundCloud"},
+    {"B", "Back / Cancel loading"},
+    {"Start (hold)", "Exit App"},
+    {NULL, NULL}
+};
+
 // Settings menu controls
 static const ControlHelp settings_controls[] = {
     {"Up/Down", "Navigate"},
@@ -364,6 +383,14 @@ const ControlHelp* get_controls_help(HelpId help_id, const char** title) {
         case HELP_DOWNLOADER_YTDLP:
             controls = ytdlp_controls;
             page_title = "Youtube download helpers";
+            break;
+        case HELP_SOUNDCLOUD_MENU:
+            controls = soundcloud_menu_controls;
+            page_title = "SoundCloud";
+            break;
+        case HELP_SOUNDCLOUD_LIST:
+            controls = soundcloud_list_controls;
+            page_title = "SoundCloud";
             break;
         case HELP_KEYBOARD:
             controls = keyboard_controls;

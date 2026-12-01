@@ -1,5 +1,6 @@
 #include "ui/library_page.hpp"
 
+#include <functional>
 #include <memory>
 
 #include "downloader.h"
@@ -7,6 +8,7 @@
 #include "ui/file_browser_page.hpp"
 #include "ui/page/menu_page.hpp"
 #include "ui/playlists_page.hpp"
+#include "ui/soundcloud_page.hpp"
 #include "ui/wifi_dialog_page.hpp"
 #include "ui/ytdlp_install_page.hpp"
 
@@ -33,6 +35,11 @@ public:
                 .label    = "Downloader",
                 .onSelect = [this] { openDownloader(); },
             },
+            {
+                .id       = 3,
+                .label    = "SoundCloud",
+                .onSelect = [this] { openSoundCloud(); },
+            },
         });
     }
 
@@ -41,19 +48,29 @@ public:
 private:
     /** Waits for Wi-Fi, installs the helpers where they are missing, and opens the Downloader */
     void openDownloader() {
+        openWithHelpers([this] { getNavigator().open(DownloaderPage{}); });
+    }
+
+    /** SoundCloud runs on the helpers of the Downloader, thus it opens the same way */
+    void openSoundCloud() {
+        openWithHelpers([this] { getNavigator().open(SoundCloudPage{}); });
+    }
+
+    /** Waits for Wi-Fi, installs the yt-dlp helpers where they are missing, and calls `open` */
+    void openWithHelpers(std::function<void()> open) {
         Downloader_init();
-        getNavigator().openForResult(WifiDialogPage{}, [this](const bool& connected) {
+        getNavigator().openForResult(WifiDialogPage{}, [this, open](const bool& connected) {
             if (!connected) {
                 Downloader_cleanup();
                 return;
             }
             if (Downloader_isAvailable()) {
-                getNavigator().open(DownloaderPage{});
+                open();
                 return;
             }
-            getNavigator().openForResult(YtdlpInstallPage{}, [this](const bool& installed) {
+            getNavigator().openForResult(YtdlpInstallPage{}, [open](const bool& installed) {
                 if (installed && Downloader_init() == 0) {
-                    getNavigator().open(DownloaderPage{});
+                    open();
                     return;
                 }
                 Downloader_cleanup();

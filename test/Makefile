@@ -90,6 +90,7 @@ TESTS   += $(BIN)/test_id3
 TESTS   += $(BIN)/test_radio_hls
 TESTS   += $(BIN)/test_radio_step
 TESTS   += $(BIN)/test_icy
+TESTS   += $(BIN)/test_soundcloud_parse
 TESTS   += $(BIN)/test_background
 TESTS   += $(BIN)/test_playlist_m3u
 TESTS   += $(BIN)/test_resume
@@ -363,6 +364,11 @@ $(BIN)/test_playlist_m3u: test_playlist_m3u.c $(SRC)/playlist_m3u.c \
 $(BIN)/test_background: test_background.c $(SRC)/background.c $(SRC)/background.h \
                          $(SRC)/music_session.h $(SRC)/module_common.h test.h | $(BIN)
 	$(CC) $(CFLAGS) $(INC) -o $@ test_background.c $(SRC)/background.c
+
+# soundcloud_parse.c is the text of yt-dlp and the names of tracks, with the threads and the
+# commands left in soundcloud.c
+$(BIN)/test_soundcloud_parse: test_soundcloud_parse.c $(SRC)/soundcloud_parse.c $(SRC)/soundcloud_parse.h test.h | $(BIN)
+	$(CC) $(CFLAGS) $(INC) -o $@ test_soundcloud_parse.c $(SRC)/soundcloud_parse.c
 
 $(BIN)/test_icy: test_icy.c $(SRC)/icy.c $(SRC)/icy.h $(SRC)/utf8.c $(SRC)/utf8.h test.h | $(BIN)
 	$(CC) $(CFLAGS) $(INC) -o $@ test_icy.c $(SRC)/icy.c $(SRC)/utf8.c
